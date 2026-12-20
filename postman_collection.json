@@ -1,0 +1,568 @@
+{
+    "info": {
+        "_postman_id": "d1781c22-fb45-4b70-88f5-18b24d4f839a",
+        "name": "Mini Project 3 - Scouting API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": ""
+    },
+    "item": [
+        {
+            "name": "POST register - 201",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/auth/register",
+                    "path": [
+                        "api",
+                        "auth",
+                        "register"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Tester\", \"email\": \"tester2@example.com\", \"password\": \"password123\" }"
+                }
+            }
+        },
+        {
+            "name": "POST login - 200",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/auth/login",
+                    "path": [
+                        "api",
+                        "auth",
+                        "login"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"email\": \"user1@example.com\", \"password\": \"password123\" }"
+                }
+            }
+        },
+        {
+            "name": "GET players - 200",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Pemain Uji\", \"usia\": 22, \"kaki\": \"Kanan\", \"rating\": 75, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "POST players - 201 dengan token",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Pemain Uji\", \"usia\": 22, \"kaki\": \"Kanan\", \"rating\": 75, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "POST players - 401 token palsu",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer tokenpalsu123"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Pemain Uji\", \"usia\": 22, \"kaki\": \"Kanan\", \"rating\": 75, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "POST players - 401 tanpa token",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Pemain Uji\", \"usia\": 22, \"kaki\": \"Kanan\", \"rating\": 75, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "PUT players - 200 milik sendiri",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1",
+                    "path": [
+                        "api",
+                        "players",
+                        "1"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Mike Maignan\", \"usia\": 31, \"kaki\": \"Kanan\", \"rating\": 90, \"harga\": 45, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "PUT players - 403 bukan pemilik",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/2",
+                    "path": [
+                        "api",
+                        "players",
+                        "2"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Gregor Kobel\", \"usia\": 28, \"kaki\": \"Kanan\", \"rating\": 99, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 200 upload",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "1",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\images2.jpg",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "DELETE players - 403 bukan pemilik",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/2",
+                    "path": [
+                        "api",
+                        "players",
+                        "2"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Gregor Kobel\", \"usia\": 28, \"kaki\": \"Kanan\", \"rating\": 99, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 200 ganti gambar",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "1",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\images2.jpg",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 400 bukan gambar",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "1",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\catatan.txt",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 403 bukan pemilik",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/2/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "2",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\images2.jpg",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 200 pemain uji",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/26/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "26",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\images2.jpg",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "DELETE players - 204 milik sendiri",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/26",
+                    "path": [
+                        "api",
+                        "players",
+                        "26"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\": \"Gregor Kobel\", \"usia\": 28, \"kaki\": \"Kanan\", \"rating\": 99, \"harga\": 50, \"positionId\": 1 }"
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 401 tanpa token",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "1",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\images2.jpg",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "PUT players image - 400 file terlalu besar",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1/image",
+                    "path": [
+                        "api",
+                        "players",
+                        "1",
+                        "image"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer TOKEN_ANDA"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "src": "c:\\Users\\USER\\Downloads\\besar.jpg",
+                            "type": "file"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

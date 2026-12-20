@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scouting</title>
+</head>
+<body>
+    <h1>Scouting Talent Klub Bola</h1>
+    <form id="scout-form" action="">
+        <label for="nama">Nama: </label>
+        <input id="nama" type="text" required>
+        <span id="err-nama"></span>
+
+        <br><br>
+
+        <label for="usia">Usia: </label>
+        <input id="usia" type="number" required>
+        <span id="err-usia"></span>
+
+        <br><br>
+
+        <label for="posisi">Posisi:</label>
+        <select name="posisi" id="posisi"></select>
+
+        <br><br>
+
+        <label for="kaki">Kaki Dominan: </label>
+        <select name="kaki" id="kaki">
+            <option value="Kiri">Kiri</option>
+            <option value="Kanan">Kanan</option>
+        </select>
+
+        <br><br>
+
+        <label for="rating">Potential Rating: </label>
+        <input id="rating" type="number" required>
+        <span id="err-rating"></span>
+
+        <br><br>
+
+        <label for="harga">Harga: </label>
+        <input id="harga" type="number" required>
+        <span id="err-harga"></span>
+        <br><br>
+        <button type="submit">Simpan</button>
+        <input type="hidden" id="edit-id">
+    </form>
+    <p id="status-msg"></p>
+
+    <br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Usia</th>
+                <th>Posisi</th>
+                <th>Kaki Dominan</th>
+                <th>Potential Rating</th>
+                <th>Harga</th>
+                <th>Edit/Hapus</th>
+            </tr>
+        </thead>
+        <tbody id="scout-table-body">
+        </tbody>
+    </table>
+    <script type="module" src="./src/app.js"></script>
+</body>
+</html>
