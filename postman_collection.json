@@ -105,12 +105,6 @@
                     ],
                     "port": "3000"
                 },
-                "header": [
-                    {
-                        "key": "Authorization",
-                        "value": "Bearer TOKEN_ANDA"
-                    }
-                ],
                 "body": {
                     "mode": "raw",
                     "options": {
@@ -138,12 +132,6 @@
                     ],
                     "port": "3000"
                 },
-                "header": [
-                    {
-                        "key": "Authorization",
-                        "value": "Bearer tokenpalsu123"
-                    }
-                ],
                 "body": {
                     "mode": "raw",
                     "options": {

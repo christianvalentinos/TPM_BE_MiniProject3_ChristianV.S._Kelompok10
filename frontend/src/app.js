@@ -3,7 +3,9 @@ import {
 	fetchPlayers,
 	createPlayer,
 	updatePlayer,
-	deletePlayer
+	deletePlayer,
+	loginUser,
+	logoutUser
 } from "./api/api.js";
 import { validateInput } from "./utils/helpers.js";
 import {
@@ -23,7 +25,26 @@ const kakiInput = document.querySelector("#kaki");
 const ratingInput = document.querySelector("#rating");
 const hargaInput = document.querySelector("#harga");
 
+const loginForm = document.querySelector("#login-form");
+const loginEmailInput = document.querySelector("#login-email");
+const loginPasswordInput = document.querySelector("#login-password");
+const authStatus = document.querySelector("#auth-status");
+const logoutBtn = document.querySelector("#logout-btn");
+
 let players = [];
+
+const updateAuthUI = () => {
+	const hasToken = Boolean(localStorage.getItem("token"));
+	if (hasToken) {
+		authStatus.textContent = "Sudah login";
+		loginForm.style.display = "none";
+		logoutBtn.style.display = "inline-block";
+	} else {
+		authStatus.textContent = "Belum login (hanya bisa melihat daftar pemain)";
+		loginForm.style.display = "block";
+		logoutBtn.style.display = "none";
+	}
+};
 
 const refreshTable = () => {
 	renderTable(players, {
@@ -63,6 +84,25 @@ const handleDeleteClick = async (id) => {
 		setStatusMessage(`Gagal: ${error.message}`);
 	}
 };
+
+loginForm.addEventListener("submit", async (event) => {
+	event.preventDefault();
+
+	try {
+		await loginUser(loginEmailInput.value.trim(), loginPasswordInput.value);
+		loginForm.reset();
+		updateAuthUI();
+		setStatusMessage("Login berhasil.");
+	} catch (error) {
+		authStatus.textContent = `Gagal login: ${error.message}`;
+	}
+});
+
+logoutBtn.addEventListener("click", () => {
+	logoutUser();
+	updateAuthUI();
+	setStatusMessage("Berhasil logout.");
+});
 
 form.addEventListener("submit", async (event) => {
 	event.preventDefault();
@@ -110,6 +150,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 const init = async () => {
+	updateAuthUI();
 	try {
 		setStatusMessage("Memuat data dari server...");
 		const positions = await fetchPositions();

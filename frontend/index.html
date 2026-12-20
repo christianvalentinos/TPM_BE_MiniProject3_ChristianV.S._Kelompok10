@@ -6,6 +6,17 @@
     <title>Scouting</title>
 </head>
 <body>
+    <section id="auth-section" style="margin-bottom: 20px; padding: 12px; border: 1px solid #ccc;">
+	<h3>Login</h3>
+	<form id="login-form">
+		<input type="email" id="login-email" placeholder="Email (misal: user1@example.com)" required />
+		<input type="password" id="login-password" placeholder="Password" required />
+		<button type="submit">Login</button>
+	</form>
+	<p id="auth-status">Belum login (hanya bisa melihat daftar pemain)</p>
+	<button type="button" id="logout-btn" style="display: none;">Logout</button>
+</section>
+
     <h1>Scouting Talent Klub Bola</h1>
     <form id="scout-form" action="">
         <label for="nama">Nama: </label>

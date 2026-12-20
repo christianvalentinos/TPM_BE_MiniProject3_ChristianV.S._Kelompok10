@@ -1,7 +1,12 @@
 const BASE_URL = "http://localhost:3000/api";
 
 const request = async (path, options = {}) => {
-	const headers = options.body ? { "Content-Type": "application/json" } : {};
+	const token = localStorage.getItem("token");
+	const headers = {
+		...(options.body ? { "Content-Type": "application/json" } : {}),
+		...(token ? { Authorization: `Bearer ${token}` } : {}),
+		...options.headers,
+	};
 
 	let response;
 	try {
@@ -17,6 +22,19 @@ const request = async (path, options = {}) => {
 		throw new Error(body?.message || `Permintaan gagal (status ${response.status})`);
 	}
 	return body.data;
+};
+
+export const loginUser = async (email, password) => {
+	const data = await request("/auth/login", {
+		method: "POST",
+		body: JSON.stringify({ email, password }),
+	});
+	localStorage.setItem("token", data.token);
+	return data;
+};
+
+export const logoutUser = () => {
+	localStorage.removeItem("token");
 };
 
 export const fetchPositions = () => request("/positions");
